@@ -377,39 +377,39 @@ struct mm_struct{
 ~~~~
 pgd[x] has the physical address of the frame where page table x resides.
 
-####hw 7-1) Make a system call, sys_get_phyloc(), which will display the physical address of main().
-1) Write a simple program that prints the address of main().
-2) Call sys_get_phyloc() in this program.
-3) sys_get_phyloc() function will perform following steps in order:
+>####hw 7-1) Make a system call, sys_get_phyloc(), which will display the physical address of main().
+>1) Write a simple program that prints the address of main().
+>2) Call sys_get_phyloc() in this program.
+>3) sys_get_phyloc() function will perform following steps in order:
 
- - step1: print the value of PGDIR_SHIFT, PTRS_PER_PGD, PAGE_SHIFT, PTRS_PER_PTE
+> - step1: print the value of PGDIR_SHIFT, PTRS_PER_PGD, PAGE_SHIFT, PTRS_PER_PTE
 PGDIR_SHIFT=22: number of shifting to extract directory number from a logical address. Logical address 0x080484a4 = (dir 20h, page 48h, offset 4a4h)
 		 pgd_index=20h, pte_index=48h
-PAGE_SHIFT=12: number of shifting to extract page number from a logical address.
-PTRS_PER_PGD=1024: number of directory entries in a directory table
-PTRS_PER_PTE=1024: number of frame pointer entries in a directory
+> PAGE_SHIFT=12: number of shifting to extract page number from a logical address.
+> PTRS_PER_PGD=1024: number of directory entries in a directory table
+> PTRS_PER_PTE=1024: number of frame pointer entries in a directory
 
- - step2: print the location of directory table of the current process: x
- - step3: print the location of directory table entry for main(): y
+> - step2: print the location of directory table of the current process: x
+> - step3: print the location of directory table entry for main(): y
        y= (directory table location) + (directory entry index); 
        Each directory entry is 4 bytes. 
        Directory entry index for virtual address "addr" is
                 addr >> PGDIR_SHIFT
- - step4: print the physical location of the directory (partial page table) for main():pdir 
+> - step4: print the physical location of the directory (partial page table) for main():pdir 
        pdir= *y & 0xfffff000; // the physical address should be at frame boundary
 
- - step5: print the virtual address of this directory: vdir
+> - step5: print the virtual address of this directory: vdir
        vdir = pdir + 0xc0000000; // physical to virtual mapping for kernel address
 
- - step6: print the location of the frame entry for main(): k
+> - step6: print the location of the frame entry for main(): k
        k = (directory location) + (frame entry index); // each entry is 4 bytes
- - step7: print the physical location of frame for main(): pfr
+> - step7: print the physical location of frame for main(): pfr
        pfr = *k & 0xfffff000; // the physical address should be at frame boundary
- - step8: print the physical address of main(): pmain
+> - step8: print the physical address of main(): pmain
  
- - step9: print the virtual address for the physical address of main(): vmain
+> - step9: print the virtual address for the physical address of main(): vmain
  
- - step10: display the first 4 bytes in it and compare them with the first 4 bytes of main in the original executable file(use "objdump -d program-name" to see the first 4 bytes of main in the original program). If they are same, you have the correct physical address of main.
+> - step10: display the first 4 bytes in it and compare them with the first 4 bytes of main in the original executable file(use "objdump -d program-name" to see the first 4 bytes of main in the original program). If they are same, you have the correct physical address of main.
 
 ###7.3) page frame table: mem_map
 	struct page * mem_map; // array of struct page
@@ -439,4 +439,3 @@ struct mm_struct{
 
 
 ####hw 7-3) physical_address >> PAGE_SHIFT will produce the pfn (physical frame number). pfn_to_page(pfn) will give the page descriptor location for pfn. Examine the page descriptor for address 0x8048000.
-
